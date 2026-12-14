@@ -1,0 +1,114 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "mcp": {
+    "openwork-browser": {
+      "type": "remote",
+      "url": "http://127.0.0.1:64883/mcp?ws=%2FUsers%2Faleksejgamov%2F%D0%A4%D0%B0%D0%B8%CC%86%D0%BB%D1%8B%20(%D0%BB%D0%BE%D0%BA%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5)%2Fbitrix-kovork-kod%2F%D0%A0%D0%B0%D0%B7%D1%80%D0%B0%D0%B1%D0%BE%D1%82%D0%BA%D0%B8",
+      "headers": {
+        "Authorization": "Bearer {env:B24_COWORK_MCP_TOKEN}"
+      },
+      "timeout": 93500
+    },
+    "chrome": {
+      "type": "remote",
+      "url": "http://127.0.0.1:64884/mcp",
+      "headers": {
+        "Authorization": "Bearer {env:B24_COWORK_MCP_TOKEN}"
+      }
+    },
+    "attachments": {
+      "type": "remote",
+      "url": "http://127.0.0.1:64888/mcp",
+      "headers": {
+        "Authorization": "Bearer {env:B24_COWORK_MCP_TOKEN}"
+      }
+    },
+    "help": {
+      "type": "remote",
+      "url": "http://127.0.0.1:64895/mcp",
+      "headers": {
+        "Authorization": "Bearer {env:B24_COWORK_MCP_TOKEN}"
+      }
+    },
+    "terminal": {
+      "type": "remote",
+      "url": "http://127.0.0.1:64897/mcp",
+      "headers": {
+        "Authorization": "Bearer {env:B24_COWORK_MCP_TOKEN}"
+      }
+    },
+    "connectors": {
+      "type": "remote",
+      "url": "http://127.0.0.1:64892/mcp?ws=7cbcecf55c8b6464&mode=cowork",
+      "headers": {
+        "Authorization": "Bearer {env:B24_COWORK_MCP_TOKEN}",
+        "X-B24-Cowork-Connectors": "1"
+      }
+    },
+    "memory": {
+      "type": "remote",
+      "url": "http://127.0.0.1:64891/mcp/project/v1/3tI4oJRaMwF7lOfk_Oe2BY7QnAVdvJmjvTM5NUDIytM",
+      "headers": {
+        "Authorization": "Bearer {env:B24_COWORK_MCP_TOKEN}"
+      }
+    },
+    "b24-cowork-memory": {
+      "type": "remote",
+      "url": "http://127.0.0.1:64890/mcp",
+      "headers": {
+        "Authorization": "Bearer {env:B24_COWORK_MCP_TOKEN}"
+      }
+    }
+  },
+  "permission": {
+    "*": "allow",
+    "bitrix24_cloud_task_forward": "ask",
+    "bitrix24_cloud_task_manage": "ask"
+  },
+  "skills": {
+    "paths": [
+      "/Users/aleksejgamov/.local/share/bitrix24-cowork/skills",
+      "/Users/aleksejgamov/.local/share/bitrix24-cowork/skills-code",
+      "/Users/aleksejgamov/Library/Application Support/com.bitrixsoft.cowork/extensions/artifacts/bd1b9c2b-8574-4ad7-b4f0-7d2367bf8e19/1.0.2/5f3a746bf1c43124ac78d770fdc9a9d5048e0b949a23032992b9d1577df4ca84/skills"
+    ]
+  },
+  "plugin": [
+    [
+      "file:///Users/aleksejgamov/%D0%A4%D0%B0%D0%B8%CC%86%D0%BB%D1%8B%20(%D0%BB%D0%BE%D0%BA%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5)/bitrix-kovork-kod/%D0%A0%D0%B0%D0%B7%D1%80%D0%B0%D0%B1%D0%BE%D1%82%D0%BA%D0%B8/.opencode/cowork-owned-runtime/skill.mjs",
+      {
+        "mcpUrl": "http://127.0.0.1:64886/mcp",
+        "skillRoots": [
+          "/Users/aleksejgamov/.local/share/bitrix24-cowork/skills",
+          "/Users/aleksejgamov/.local/share/bitrix24-cowork/skills-code",
+          "/Users/aleksejgamov/Library/Application Support/com.bitrixsoft.cowork/extensions/artifacts/bd1b9c2b-8574-4ad7-b4f0-7d2367bf8e19/1.0.2/5f3a746bf1c43124ac78d770fdc9a9d5048e0b949a23032992b9d1577df4ca84/skills"
+        ]
+      }
+    ]
+  ],
+  "agent": {
+    "code": {
+      "tools": {
+        "memory_*": true,
+        "b24-cowork-memory_*": false,
+        "space-memory_*": false
+      },
+      "permission": {
+        "memory_*": "allow",
+        "b24-cowork-memory_*": "deny",
+        "space-memory_*": "deny"
+      }
+    },
+    "b24cowork": {
+      "tools": {
+        "memory_*": false,
+        "b24-cowork-memory_*": true,
+        "space-memory_*": true
+      },
+      "permission": {
+        "memory_*": "deny",
+        "b24-cowork-memory_*": "allow",
+        "space-memory_*": "allow"
+      }
+    }
+  }
+}

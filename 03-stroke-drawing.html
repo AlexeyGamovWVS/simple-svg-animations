@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>03 · Контур — отрисовка логотипа</title>
+<style>
+  :root{
+    --bg:#131518; --panel:#191c21; --line:#272b31;
+    --fg:#e9e5dd; --muted:#98948b;
+    --ink:#e8d9b6;             /* цвет штриха логотипа */
+    --stroke:6;                /* толщина штриха */
+    --draw-dur:1.4s;           /* длительность отрисовки одной линии */
+    --draw-gap:.35s;           /* пауза между линиями */
+    --loops:1;                 /* 1 — появление, infinite — цикл */
+  }
+  *{box-sizing:border-box}
+  body{margin:0;padding:36px 20px 60px;background:var(--bg);color:var(--fg);
+       font:15px/1.65 ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+  main{max-width:840px;margin:0 auto}
+  h1{font-size:21px;margin:0 0 6px;letter-spacing:-.01em}
+  p.lead{color:var(--muted);margin:0 0 26px;max-width:62ch}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:16px;
+        padding:26px;display:flex;gap:26px;flex-wrap:wrap;align-items:center}
+  .mark{width:160px;height:160px;flex:0 0 auto}
+  .note{color:var(--muted);font-size:13px;margin:16px 0 0}
+  code{color:var(--ink);font-size:13px}
+
+  /* pathLength="1" в разметке нормализует длину любого пути в 1:
+     dasharray/dashoffset работают без измерения getTotalLength(). */
+  .mark path{
+    fill:none;
+    stroke:var(--ink);
+    stroke-width:var(--stroke);
+    stroke-linecap:round;
+    stroke-linejoin:round;
+    stroke-dasharray:1;
+    stroke-dashoffset:1;
+    animation:draw var(--draw-dur) cubic-bezier(.65,0,.35,1) forwards;
+    animation-iteration-count:var(--loops);
+  }
+  .mark .d2{animation-delay:var(--draw-gap)}
+  .mark .d3{animation-delay:calc(var(--draw-gap) * 2)}
+  @keyframes draw{to{stroke-dashoffset:0}}
+
+  @media (prefers-reduced-motion: reduce){
+    .mark path{animation:none;stroke-dashoffset:0}
+  }
+</style>
+</head>
+<body>
+<main>
+  <h1>Отрисовка логотипа</h1>
+  <p class="lead">Сценарий: сплэш или шапка, пока грузится приложение. Логотип «проявляется»
+  по контуру — это читается как работа системы, а не как декорация.</p>
+
+  <div class="card">
+    <!-- Смысловая графика: логотип, поэтому role="img" + title -->
+    <svg class="mark" viewBox="0 0 140 140" role="img" aria-labelledby="lgT">
+      <title id="lgT">Логотип: волна и подчёркивание, отрисованные по контуру</title>
+      <!-- pathLength="1" — ключ ко всей технике -->
+      <path class="d1" pathLength="1"
+            d="M20 96 L50 44 L76 92 L120 38"/>
+      <path class="d2" pathLength="1"
+            d="M34 112 H106"/>
+      <path class="d3" pathLength="1"
+            d="M96 112 A10 10 0 0 0 106 102"/>
+    </svg>
+    <p class="note" style="margin:0">
+      Штрих — <code>--ink</code> и <code>--stroke</code>,<br>
+      темп — <code>--draw-dur</code> и <code>--draw-gap</code>,<br>
+      повтор — <code>--loops: infinite</code>.
+    </p>
+  </div>
+</main>
+</body>
+</html>

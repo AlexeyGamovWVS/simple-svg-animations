@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SVG-анимации для интерфейса — 6 примеров</title>
+<style>
+  :root{
+    --bg:#0f1114; --panel:#171a1f; --line:#262a31;
+    --fg:#ece8e0; --muted:#9a968d; --accent:#c9a227;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;padding:56px 20px 72px;background:var(--bg);color:var(--fg);
+       font:15px/1.65 ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+  main{max-width:1000px;margin:0 auto}
+  header{max-width:60ch;margin-bottom:36px}
+  h1{font-size:clamp(24px,4vw,34px);line-height:1.15;letter-spacing:-.02em;margin:0 0 12px}
+  header p{color:var(--muted);margin:0}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}
+  a.card{display:flex;flex-direction:column;gap:8px;padding:20px;border-radius:14px;
+         background:var(--panel);border:1px solid var(--line);color:inherit;text-decoration:none;
+         transition:transform .18s cubic-bezier(.34,1.3,.64,1),border-color .18s,background .18s}
+  a.card:hover{transform:translateY(-3px);border-color:#3a4049;background:#1b1f25}
+  a.card:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+  .num{font:600 12px/1 ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--accent);
+       letter-spacing:.14em;text-transform:uppercase}
+  .ttl{font-size:17px;font-weight:600;letter-spacing:-.01em}
+  .scen{color:var(--muted);font-size:13.5px}
+  .tech{margin-top:auto;padding-top:10px;font-size:12.5px;color:#8b877f;
+        border-top:1px solid var(--line)}
+  footer{margin-top:40px;color:var(--muted);font-size:13px}
+  @media (prefers-reduced-motion: reduce){
+    a.card{transition:none}
+    a.card:hover{transform:none}
+  }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>SVG-анимации для интерфейса</h1>
+    <p>Шесть автономных примеров: один HTML-файл, инлайновый SVG, CSS и минимум ванильного JS.
+       Без сборки, CDN и внешних шрифтов. Все примеры учитывают <code>prefers-reduced-motion</code>.</p>
+  </header>
+
+  <div class="grid">
+    <a class="card" href="01-shape-attributes.html">
+      <span class="num">01 · Атрибуты фигур</span>
+      <span class="ttl">Скелетон-загрузка карточки</span>
+      <span class="scen">Пока данные не пришли — заглушка той же формы.</span>
+      <span class="tech">SMIL: <code>r</code>, <code>width</code> + spline-тайминг</span>
+    </a>
+
+    <a class="card" href="02-transforms.html">
+      <span class="num">02 · Трансформации</span>
+      <span class="ttl">Индикатор «онлайн» и hover-кнопка</span>
+      <span class="scen">Статус присутствия сотрудника, микродвижение кнопки.</span>
+      <span class="tech">CSS <code>transform</code> + <code>transform-box: fill-box</code></span>
+    </a>
+
+    <a class="card" href="03-stroke-drawing.html">
+      <span class="num">03 · Контур</span>
+      <span class="ttl">Отрисовка логотипа</span>
+      <span class="scen">Сплэш приложения: знак «проявляется» по контуру.</span>
+      <span class="tech">CSS <code>stroke-dasharray</code>/<code>dashoffset</code> + <code>pathLength="1"</code></span>
+    </a>
+
+    <a class="card" href="04-fill-stroke.html">
+      <span class="num">04 · Заливка и обводка</span>
+      <span class="ttl">Кнопка с переливкой градиента</span>
+      <span class="scen">Главное целевое действие формы.</span>
+      <span class="tech">SMIL на <code>gradientTransform</code> + CSS-transition состояния</span>
+    </a>
+
+    <a class="card" href="05-clip-mask.html">
+      <span class="num">05 · Обрезка и маски</span>
+      <span class="ttl">Мягкое появление карточки</span>
+      <span class="scen">Карточка отчёта выезжает в ленте после загрузки.</span>
+      <span class="tech">CSS-масштаб внутри <code>&lt;mask&gt;</code> с градиентным краем</span>
+    </a>
+
+    <a class="card" href="06-filters.html">
+      <span class="num">06 · Фильтры</span>
+      <span class="ttl">Свечение активного раздела</span>
+      <span class="scen">Подсветка текущего пункта бокового меню.</span>
+      <span class="tech"><code>feGaussianBlur</code> + <code>feMerge</code>, анимация opacity копии</span>
+    </a>
+  </div>
+
+  <footer>Открывайте каждый файл напрямую — примеры не зависят друг от друга и от этой страницы.</footer>
+</main>
+</body>
+</html>

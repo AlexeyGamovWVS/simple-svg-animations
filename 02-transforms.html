@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>02 · Трансформации — индикатор «онлайн»</title>
+<style>
+  :root{
+    --bg:#131518; --panel:#191c21; --line:#272b31;
+    --fg:#e9e5dd; --muted:#98948b;
+    --online:#54d69a;          /* цвет индикатора */
+    --ping-dur:2.2s;           /* скорость «волны» */
+    --ping-scale:4.2;          /* во сколько раз расходится кольцо */
+  }
+  *{box-sizing:border-box}
+  body{margin:0;padding:36px 20px 60px;background:var(--bg);color:var(--fg);
+       font:15px/1.65 ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+  main{max-width:840px;margin:0 auto}
+  h1{font-size:21px;margin:0 0 6px;letter-spacing:-.01em}
+  p.lead{color:var(--muted);margin:0 0 26px;max-width:62ch}
+  .row{display:flex;gap:18px;flex-wrap:wrap}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:22px;flex:1 1 260px}
+  .card h2{font-size:14px;font-weight:600;margin:0 0 14px;color:var(--muted)}
+
+  /* Ключ №1: без fill-box transform-origin отсчитывается от начала viewBox,
+     и кольцо «уезжает» в угол. */
+  .ind{display:block;width:132px;height:132px;margin:0 auto}
+  .ind circle{transform-box:fill-box;transform-origin:center}
+  .ring{fill:var(--online);opacity:0;
+        animation:ping var(--ping-dur) cubic-bezier(.25,.7,.3,1) infinite}
+  .ring.d2{animation-delay:calc(var(--ping-dur) / 2)}
+  .core{fill:var(--online);animation:breathe var(--ping-dur) ease-in-out infinite}
+  @keyframes ping{
+    0%  {transform:scale(1);   opacity:.45}
+    70% {opacity:.06}
+    100%{transform:scale(var(--ping-scale)); opacity:0}
+  }
+  @keyframes breathe{50%{transform:scale(1.12)}}
+
+  /* Ключ №2: hover-подсветка кнопки — только transform и opacity (дёшево для композитора). */
+  .btn{display:inline-flex;align-items:center;gap:8px;border:0;cursor:pointer;
+       padding:12px 18px;border-radius:12px;background:#243029;color:var(--fg);
+       font:inherit;transition:transform .22s cubic-bezier(.34,1.4,.64,1),background .22s}
+  .btn:hover{transform:translateY(-2px);background:#2b3a32}
+  .btn:active{transform:translateY(0) scale(.98)}
+  .btn .ico{transform-box:fill-box;transform-origin:center;
+            transition:transform .22s cubic-bezier(.34,1.4,.64,1)}
+  .btn:hover .ico{transform:translateX(3px) rotate(-6deg)}
+
+  @media (prefers-reduced-motion: reduce){
+    .ring{animation:none;opacity:0}
+    .core{animation:none;transform:none}
+    .btn,.btn .ico{transition:none}
+    .btn:hover{transform:none}
+    .btn:hover .ico{transform:none}
+  }
+</style>
+</head>
+<body>
+<main>
+  <h1>Индикатор «онлайн» и hover-подсветка</h1>
+  <p class="lead">Две трансформации на всю страницу: бесконечная «волна» статуса
+  и микродвижение кнопки. Обе идут вокруг визуального центра фигуры благодаря
+  <code>transform-box: fill-box</code>.</p>
+
+  <div class="row">
+    <section class="card">
+      <h2>Статус присутствия</h2>
+      <!-- Декоративная графика: смысл несёт подпись, поэтому aria-hidden -->
+      <svg class="ind" viewBox="0 0 120 120" aria-hidden="true" focusable="false">
+        <circle class="ring"    cx="60" cy="60" r="10"/>
+        <circle class="ring d2" cx="60" cy="60" r="10"/>
+        <circle class="core"    cx="60" cy="60" r="10"/>
+      </svg>
+      <p style="text-align:center;margin:10px 0 0;color:var(--muted);font-size:13px">Анна — в сети</p>
+    </section>
+
+    <section class="card">
+      <h2>Кнопка действия</h2>
+      <button class="btn" type="button">
+        <span>Перейти к сделке</span>
+        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false">
+          <path class="ico" d="M4 12h12M11 6l6 6-6 6" fill="none" stroke="currentColor"
+                stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </button>
+    </section>
+  </div>
+</main>
+</body>
+</html>

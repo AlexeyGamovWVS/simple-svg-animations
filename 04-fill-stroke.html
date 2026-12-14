@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>04 · Заливка и обводка — кнопка с переливкой</title>
+<style>
+  :root{
+    --bg:#131518; --panel:#191c21; --line:#272b31;
+    --fg:#e9e5dd; --muted:#98948b;
+    --c1:#23624d;              /* стоп 1 градиента */
+    --c2:#4fa87f;              /* стоп 2 */
+    --c3:#8fd6b0;              /* блик */
+    --edge:#2f7d5f;            /* обводка */
+    --glow:rgba(79,168,127,.45); /* тень при наведении */
+    --sheen-dur:3.6s;          /* скорость переливки */
+  }
+  *{box-sizing:border-box}
+  body{margin:0;padding:36px 20px 60px;background:var(--bg);color:var(--fg);
+       font:15px/1.65 ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+  main{max-width:840px;margin:0 auto}
+  h1{font-size:21px;margin:0 0 6px;letter-spacing:-.01em}
+  p.lead{color:var(--muted);margin:0 0 26px;max-width:62ch}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:30px}
+  .btn4{display:block;width:260px;max-width:100%;margin:0 auto;cursor:pointer;
+        transition:transform .25s cubic-bezier(.34,1.4,.64,1),filter .25s}
+  .btn4:hover{transform:translateY(-2px);filter:drop-shadow(0 10px 20px var(--glow))}
+  .btn4:active{transform:translateY(0) scale(.985)}
+  .btn4 .label{font:600 15px/1 ui-sans-serif,system-ui,sans-serif;letter-spacing:.01em;
+               fill:#f3fbf6}
+  .note{color:var(--muted);font-size:13px;margin:18px 0 0;text-align:center}
+  code{color:#8fd6b0;font-size:13px}
+
+  /* stop-color — CSS-свойство, поэтому переменные подставляются здесь, а не в атрибутах */
+  #sheen stop:nth-of-type(1){stop-color:var(--c1)}
+  #sheen stop:nth-of-type(2){stop-color:var(--c2)}
+  #sheen stop:nth-of-type(3){stop-color:var(--c3)}
+
+  @media (prefers-reduced-motion: reduce){
+    .btn4,.btn4:hover{transition:none;transform:none;filter:none}
+  }
+</style>
+</head>
+<body>
+<main>
+  <h1>Кнопка с переливкой градиента</h1>
+  <p class="lead">Сценарий: главное целевое действие формы. Медленный проход блика удерживает
+  внимание на кнопке, не мигая и не отвлекая от полей. Смена состояния — обычный CSS-transition.</p>
+
+  <div class="card">
+    <!-- Это кнопка, поэтому разметка кликабельна; SVG — только оформление -->
+    <svg class="btn4" viewBox="0 0 260 60" role="img" aria-labelledby="b4T"
+         onclick="this.closest('.card').querySelector('.note').textContent='Состояние: отправка…'">
+      <title id="b4T">Кнопка «Оформить заказ»</title>
+      <defs>
+        <!-- x1/x2 выходят за [0,1], чтобы сдвиг не оголял край -->
+        <linearGradient id="sheen" x1="-0.6" y1="0" x2="1.6" y2="0">
+          <stop offset="0"/>
+          <stop offset=".5"/>
+          <stop offset="1"/>
+          <!-- Переливка: сдвиг самого градиента, а не пересчёт цвета на каждом кадре -->
+          <animateTransform attributeName="gradientTransform" type="translate"
+                            values="-0.85 0;0.85 0" dur="3.6s" repeatCount="indefinite"/>
+        </linearGradient>
+      </defs>
+
+      <rect x="1" y="1" width="258" height="58" rx="14" fill="url(#sheen)"/>
+      <rect x="1" y="1" width="258" height="58" rx="14" fill="none"
+            stroke="var(--edge)" stroke-width="1.5"/>
+      <text class="label" x="130" y="36" text-anchor="middle">Оформить заказ</text>
+    </svg>
+    <p class="note">Цвета — <code>--c1/--c2/--c3</code>, обводка — <code>--edge</code>,
+      скорость — <code>--sheen-dur</code>.</p>
+  </div>
+</main>
+
+<script>
+  // SMIL не берёт длительность из CSS: подставляем --sheen-dur и уважаем reduced-motion.
+  const sheetDur = getComputedStyle(document.documentElement).getPropertyValue('--sheen-dur').trim() || '3.6s';
+  const sheen = document.querySelector('#sheen animateTransform');
+  if (sheen) sheen.setAttribute('dur', sheetDur);
+
+  const rm = matchMedia('(prefers-reduced-motion: reduce)');
+  const svg = document.querySelector('.btn4');
+  const applyMotion = () => (rm.matches ? svg.pauseAnimations() : svg.unpauseAnimations());
+  rm.addEventListener('change', applyMotion);
+  applyMotion();
+</script>
+</body>
+</html>
